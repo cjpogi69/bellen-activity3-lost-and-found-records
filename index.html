@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hanap Tagpo — Campus Lost &amp; Found Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+ 
+<header class="site-header">
+  <div class="wrap header-inner">
+    <div class="brand">
+      <span class="brand-pin" aria-hidden="true"></span>
+      <h1>Hanap Tagpo<span class="brand-sub">campus lost &amp; found</span></h1>
+    </div>
+    <div class="stats-bar" id="statsBar">
+      <div class="stat">
+        <span class="stat-num" id="statLost">0</span>
+        <span class="stat-label">lost</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statFound">0</span>
+        <span class="stat-label">found</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="statResolved">0</span>
+        <span class="stat-label">reunited</span>
+      </div>
+    </div>
+  </div>
+</header>
+ 
+<main class="wrap layout">
+ 
+  <!-- REPORT FORM -->
+  <section class="panel form-panel" aria-labelledby="formTitle">
+    <h2 id="formTitle">Pin a report</h2>
+    <p class="panel-sub">Lost something on campus, or found something that isn't yours? Pin it to the board.</p>
+ 
+    <form id="reportForm" novalidate>
+ 
+      <div class="field-group toggle-group">
+        <span class="field-label">This item is</span>
+        <div class="toggle" role="radiogroup" aria-label="Report type">
+          <button type="button" class="toggle-btn is-active" data-value="lost" id="btnLost">Lost</button>
+          <button type="button" class="toggle-btn" data-value="found" id="btnFound">Found</button>
+        </div>
+        <input type="hidden" id="reportType" value="lost">
+      </div>
+ 
+      <div class="field-group">
+        <label for="itemName">What is it?</label>
+        <input type="text" id="itemName" placeholder="e.g. Blue Hydro Flask" required>
+      </div>
+ 
+      <div class="field-group two-col">
+        <div>
+          <label for="category">Category</label>
+          <select id="category" required>
+            <option value="" disabled selected>Choose one</option>
+            <option value="electronics">Electronics</option>
+            <option value="keys">Keys &amp; cards</option>
+            <option value="bags">Bags &amp; wallets</option>
+            <option value="clothing">Clothing</option>
+            <option value="books">Books &amp; stationery</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label for="dateSpotted">Date</label>
+          <input type="date" id="dateSpotted" required>
+        </div>
+      </div>
+ 
+      <div class="field-group">
+        <label for="location">Location on campus</label>
+        <input type="text" id="location" placeholder="e.g. Library, 2nd floor" required>
+      </div>
+ 
+      <div class="field-group">
+        <label for="description">Description</label>
+        <textarea id="description" rows="3" placeholder="Colour, brand, distinguishing marks..." required></textarea>
+      </div>
+ 
+      <div class="field-group">
+        <label for="contact">Your contact email</label>
+        <input type="email" id="contact" placeholder="you@campus.edu" required>
+      </div>
+ 
+      <button type="submit" class="submit-btn" id="submitBtn">
+        <span class="pin-dot" aria-hidden="true"></span> Pin to the board
+      </button>
+ 
+      <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+ 
+  <!-- BOARD -->
+  <section class="panel board-panel" aria-labelledby="boardTitle">
+    <div class="board-head">
+      <h2 id="boardTitle">The board</h2>
+      <input type="search" id="searchInput" placeholder="Search the board…" aria-label="Search reports">
+    </div>
+ 
+    <div class="filter-tabs" id="filterTabs" role="tablist">
+      <button class="tab is-active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button class="tab" data-filter="lost" role="tab" aria-selected="false">Lost</button>
+      <button class="tab" data-filter="found" role="tab" aria-selected="false">Found</button>
+    </div>
+ 
+    <div class="corkboard" id="corkboard" aria-live="polite">
+      <p class="empty-state" id="emptyState">No pins yet — be the first to report something.</p>
+    </div>
+  </section>
+ 
+</main>
+ 
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Built with HTML, CSS &amp; JavaScript · reports are logged to a Google Sheet via Apps Script.</p>
+  </div>
+</footer>
+ 
+<template id="noteTemplate">
+  <article class="note">
+    <span class="note-pin" aria-hidden="true"></span>
+    <div class="note-head">
+      <span class="note-badge"></span>
+      <span class="note-category"></span>
+    </div>
+    <h3 class="note-title"></h3>
+    <p class="note-meta"></p>
+    <p class="note-desc"></p>
+    <div class="note-footer">
+      <span class="note-contact"></span>
+      <button class="note-resolve" type="button">Mark reunited</button>
+    </div>
+  </article>
+</template>
+ 
+<script src="script.js"></script>
+</body>
+</html>
+ 
